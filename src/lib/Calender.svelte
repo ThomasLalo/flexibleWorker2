@@ -87,13 +87,12 @@ function isInRange(day: number): boolean {
 </div>
 <div class="calendar">
 
-    <div class="label" id="Sunday">Sunday</div>
-    <div class="label" id="Monday">Monday</div>
-    <div class="label" id="Tuesday">Tuesday</div>
-    <div class="label" id="Wednesday">Wednesday</div>
-    <div class="label" id="Thursday">Thursday</div>
-    <div class="label" id="Friday">Friday</div>
-    <div class="label" id="Saturday">Saturday</div>
+    {#each ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] as day}
+        <div class="label" id={day}>
+            <span class="full-name">{day}</span>
+            <abbr class="short-name" title={day}>{day[0]}</abbr>
+        </div>
+    {/each}
 
 
 
@@ -153,9 +152,22 @@ h1 {
     padding-bottom: 4px;
     color:#4D148C;
 }
+.short-name {
+    display: none;
+    text-decoration: none;
+}
+
 @media (max-width: 800px) {
+    .full-name {
+        display: none;
+    }
+
+    .short-name {
+        display: inline;
+    }
+
     .label {
-        font-size: 0.4rem;
+        font-size: 0.875rem;
     }
 }
 
