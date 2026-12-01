@@ -41,13 +41,17 @@ checkUpcoming();
     const params = new URLSearchParams({worker: currentWorker, view: 'worker'});
     goto(`${resolve('/messages')}?${params}`);
   }
-  
+
+  //  to update the back button
+  function goLogin() {
+    goto(resolve('/'));
+  }
 
 </script>
 
 <main>
   <div class = "panel">
-    <a href={resolve('/')}>&lt;&lt;&lt; Back to login</a>
+    <button type="button" onclick={goLogin}> &larr;Back To Login</button>
   </div>
   <h1 class="dashboard-title">Employee Dashboard <hr /></h1>
   <NotificationBox recipient={currentWorker} />

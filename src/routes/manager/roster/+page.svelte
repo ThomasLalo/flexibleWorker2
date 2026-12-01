@@ -80,6 +80,11 @@
   function capitalize(s: string) {
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
+
+  // backtracks to Manager Dashboard
+  function backManager() {
+    goto(resolve('/manager'));
+  }
 </script>
 
 <!-- same donut chart as the manager dashboard, turned into a reusable snippet -->
@@ -106,8 +111,7 @@
 
 <main>
   <h1 class="page-title">Roster <hr /></h1>
-  <a class="back-link" href={resolve('/manager')}>&larr; Back to dashboard</a>
-
+  <button type="button" onclick={backManager}> &larr;Back to Manager Dashboard</button>
   <div class="main-layout">
     <section class="roster-panel">
       <div class="filters">

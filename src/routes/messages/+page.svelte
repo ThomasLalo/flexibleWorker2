@@ -61,13 +61,22 @@
     if (i === 0) return true;
     return messages[i].month !== messages[i - 1].month || messages[i].day !== messages[i - 1].day;
   }
+
+  // Return functions to respective dashboards
+  function returnWorker(){
+    goto(resolve('/worker'));
+  }
+
+  function returnRoster(){
+    goto(resolve('/manager/roster'));
+  }
 </script>
 
 <main>
   {#if view === "manager"}
-    <a class="back-link" href={resolve('/manager/roster')}>&larr; Back to roster</a>
+    <button type="button" onclick={returnRoster}> &larr;Back to Roster</button>
   {:else}
-    <a class="back-link" href={resolve('/worker')}>&larr; Back to dashboard</a>
+    <button type="button" onclick={returnWorker}> &larr;Back to Dashboard</button>
   {/if}
 
   <h1 class="page-title">Messages <hr /></h1>

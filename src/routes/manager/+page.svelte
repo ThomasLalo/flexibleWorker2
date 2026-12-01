@@ -70,10 +70,14 @@
     goto(resolve('/manager/roster'));
 
   }
+
+  function returnLogin() {
+    goto(resolve('/'));
+  }
 </script>
 
 <main>
-  <a href={resolve('/')}>&larr; Back to login</a>
+  <button type="button" onclick={returnLogin}> &larr;Back to Login</button>
   <h1>Manager Dashboard <hr> </h1> 
 
   <NotificationBox recipient = "manager" />
