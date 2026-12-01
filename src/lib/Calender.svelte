@@ -155,7 +155,7 @@ h1 {
 }
 @media (max-width: 600px) {
     .label {
-        font-size: 0.6rem;
+        font-size: 0.5rem;
     }
 }
 
