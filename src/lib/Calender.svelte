@@ -95,6 +95,8 @@ function isInRange(day: number): boolean {
     <div class="label" id="Friday">Friday</div>
     <div class="label" id="Saturday">Saturday</div>
 
+
+
     {#each {length: firstDayOffset} }
         <div class="day empty"></div>
     {/each}
@@ -150,7 +152,11 @@ h1 {
     text-align: center;
     padding-bottom: 4px;
     color:#4D148C;
-
+}
+@media (max-width: 600px) {
+    .label {
+        font-size: 0.6rem;
+    }
 }
 
 .day {
