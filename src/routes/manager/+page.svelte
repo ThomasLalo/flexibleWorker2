@@ -259,6 +259,7 @@
 
   .filters-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     gap: 1rem;
   }
@@ -288,7 +289,7 @@
   .shift {
     display: grid;
     align-items: center;
-    grid-template-columns: auto auto 1fr max-content;
+    grid-template-columns: auto auto 1fr;
     justify-content:space-between;
     gap: 1rem;
 
@@ -347,7 +348,6 @@
 
   .shift-actions {
     display: flex;
-    flex-direction: column;
     align-items: flex-end;
     gap: 8px;
     flex-shrink: 0;
