@@ -3,6 +3,7 @@
   import { replaceState } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
+    import { goto } from '$app/navigation';
   import { conversations, roster, formatTime, type Message } from '#lib/shared.svelte.ts';
 
   // comes from the url, ex: /messages?worker=Ava Thompson&view=manager
