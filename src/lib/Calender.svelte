@@ -153,9 +153,9 @@ h1 {
     padding-bottom: 4px;
     color:#4D148C;
 }
-@media (max-width: 600px) {
+@media (max-width: 800px) {
     .label {
-        font-size: 0.5rem;
+        font-size: 0.4rem;
     }
 }
 
