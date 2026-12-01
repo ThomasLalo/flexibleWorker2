@@ -259,7 +259,6 @@
 
   .filters-row {
     display: flex;
-    flex-direction: row;
     align-items: flex-start;
     gap: 1rem;
   }
