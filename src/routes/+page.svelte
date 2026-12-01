@@ -5,12 +5,15 @@
 
   let userCredential = $state("");
   let passCredential = $state("");
+  let loginError = $state("");
 
   function login() {
     if (userCredential === 'manager' && passCredential === 'password') {
       goto(resolve('/manager'));
     } else if (userCredential === 'worker' && passCredential === 'password') {
       goto(resolve('/worker'));
+    } else {
+      loginError = "Invalid username or password";
     }
   }
 
@@ -28,12 +31,16 @@
     <h1>Login</h1>
     <div>
       <label for="username">Username:</label><br>
-      <input bind:value={userCredential} type="text" id="username" name="username"><br><br>
+      <input bind:value={userCredential} oninput={() => loginError = ""} type="text" id="username" name="username"><br><br>
     </div>
     <div>
       <label for="password">Password:</label><br>
-      <input bind:value={passCredential} type="text" id="password" name="password"><br><br>
+      <input bind:value={passCredential} oninput={() => loginError = ""} type="password" id="password" name="password"><br><br>
     </div>
+
+    {#if loginError}
+      <p class="error">{loginError}</p>
+    {/if}
 
     <!-- <input type="button" class = "button" value="Login">  -->
     <button type="submit" class="button"> log in </button> <br>
@@ -58,6 +65,10 @@
   }
   label {
     font-size: 1.5rem;
+  }
+  .error {
+    color: #DE002E;
+    margin: 0 0 1rem;
   }
   .button {
     font-family: sans-serif;
