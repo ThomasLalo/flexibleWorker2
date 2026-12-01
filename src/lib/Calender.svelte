@@ -111,14 +111,14 @@ function isInRange(day: number): boolean {
             <span class="day-header">
                 <span>{i + 1}</span>
                 {#if dayShifts.length > 3}
-                    <span>+{dayShifts.length - 3}</span>
+                    <span class="extra-shifts">+{dayShifts.length - 3}</span>
                 {/if}
             </span>
 
         {#each dayShifts.slice(0, 3) as shift (shift)}
             <span class="shift" class:claimed={Boolean(shift.worker)}
                 class:selected={shift === selectedShift}>
-                {formatTime(shift.startTime, shift.startMinute)}–{formatTime(shift.endTime, shift.endMinute)}
+                {formatTime(shift.startTime, shift.startMinute)}-{formatTime(shift.endTime, shift.endMinute)}
             </span>
         {/each}
 
@@ -127,6 +127,10 @@ function isInRange(day: number): boolean {
 
 </div>
 
+<div class="mobile-legend">
+    <span><span class="legend-bar claimed"></span>Claimed</span>
+    <span><span class="legend-bar"></span>Unclaimed</span>
+</div>
 
 <style>
 h1 {
@@ -155,20 +159,6 @@ h1 {
 .short-name {
     display: none;
     text-decoration: none;
-}
-
-@media (max-width: 800px) {
-    .full-name {
-        display: none;
-    }
-
-    .short-name {
-        display: inline;
-    }
-
-    .label {
-        font-size: 0.875rem;
-    }
 }
 
 .day {
@@ -220,13 +210,17 @@ button.day:hover .day-header,
     color: white;
 }
 
+.shift,
+.legend-bar {
+    background-color: #333333;
+    border-radius: 4px;
+}
+
 .shift {
-    background-color: #333333 ;
     text-align: center;
     font-size: 0.8rem;
     padding: 1px;
     margin: 1px 0;
-    border-radius: 4px;
     color: white;
     box-sizing: border-box;
     display: block;
@@ -235,7 +229,8 @@ button.day:hover .day-header,
     border: none;
 }
 
-.shift.claimed {
+.shift.claimed,
+.legend-bar.claimed {
     background-color: #FF6600;
     color: black;
 }
@@ -243,6 +238,64 @@ button.day:hover .day-header,
 .shift.selected {
     background-color: #2563EB;
     color: white;
+}
+
+.mobile-legend {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .full-name {
+        display: none;
+    }
+
+    .short-name {
+        display: inline;
+    }
+
+    .label {
+        font-size: 0.875rem;
+    }
+
+    .day {
+        min-height: 56px;
+    }
+
+    .day-header {
+        align-items: baseline;
+    }
+
+    .extra-shifts {
+        font-size: 0.8rem;
+    }
+
+    .shift {
+        flex: 0 0 4px;
+        max-width: 28px;
+        padding: 0;
+        margin: 2px 0;
+        /* Hide time labels visually while keeping them available to screen readers. */
+        font-size: 0;
+    }
+
+    .mobile-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 8px;
+        font-size: 0.75rem;
+    }
+
+    .mobile-legend > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .legend-bar {
+        width: 20px;
+        height: 4px;
+    }
 }
 
 </style>
