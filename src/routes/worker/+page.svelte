@@ -107,6 +107,8 @@ checkUpcoming();
               {/if}
             </div>
           </div>
+        {:else}
+          <p class="empty-shifts">No shifts scheduled</p>
         {/each}
       {/each}
     </section>
@@ -269,6 +271,13 @@ checkUpcoming();
     box-sizing: border-box;
     min-height: 54px;
     padding: 14px 20px;
+  }
+
+  .empty-shifts {
+    margin: 0;
+    padding-left: 20px;
+    color: #6f6578;
+    font-size: 1rem;
   }
 
   .shift-date {
