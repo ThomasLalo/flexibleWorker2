@@ -177,7 +177,9 @@
 <main>
   <div class="panel">
     <div class="control-panel">
-      <a href={isClaimPage ? resolve('/worker') : resolve('/manager')}>&lt;&lt;&lt; Back to dashboard</a>
+      <a href={isClaimPage
+        ? `${resolve('/worker')}?${new URLSearchParams({ worker: worker ?? '' })}`
+        : resolve('/manager')}>&lt;&lt;&lt; Back to dashboard</a>
       <h1>{selectedLocation?.address}</h1>
       {#if !selectedLocation}
         <p role="alert">Choose a location on the dashboard to view shifts.</p>

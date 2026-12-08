@@ -16,7 +16,7 @@
     selectedDay = day;
     selectedShift = null;
   }
-  const worker = "Emma Johnson";
+  let worker = $state("");
   const role = $derived(
     roster.find(person => person.name === worker)?.role
   );
@@ -27,6 +27,7 @@
   // Read the URL in the browser, after the page mounts.
   onMount(() => {
     const params = page.url.searchParams;
+    worker = params.get("worker") ?? "Ava Thompson";
     dashboardFilters = readJobFilters(params);
     loc = dashboardFilters.loc;
   });
@@ -36,7 +37,7 @@
   function claimShift() {
     if (selectedShift !== null && !selectedShift.worker && !selectedShift.canceled) {
       selectedShift.worker = worker;
-      goto(resolve('/worker'));
+      goto(`${resolve('/worker')}?${new URLSearchParams({ worker })}`);
     }
   };
 

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { page } from '$app/state';
   import { resolve } from '$app/paths';
   import WarningIcon from '#lib/WarningIcon.svelte';
   import {locations, roster, formatTime, type Shift} from '#lib/shared.svelte.ts';
@@ -10,6 +12,9 @@ checkUpcoming();
 
   // currently logged in
   let currentWorker = $state("Ava Thompson")
+  onMount(() => {
+    currentWorker = page.url.searchParams.get("worker") ?? "Ava Thompson";
+  });
   // takes the worker logged in and changes the doughnut graphs to satisfty that persons infomration
   let workerInfo = $derived(roster.find(worker => worker.name === currentWorker));
 
@@ -117,6 +122,7 @@ checkUpcoming();
       <h1>Claim Shifts</h1>
 
       <form class="filters" action ={resolve('/worker/claim-job')}>
+        <input type="hidden" name="worker" value={currentWorker} />
         <fieldset>
           <legend>Location</legend>
           <select name = "location">
