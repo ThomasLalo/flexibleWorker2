@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
-  import { locations } from '#lib/shared.svelte.ts';
+  import { locations, timeToMinutes } from '#lib/shared.svelte.ts';
   import { roster } from '#lib/shared.svelte.ts';
   import type { Shift } from '#lib/shared.svelte.ts';
   import type { CalendarDay } from '#lib/Calender.svelte';
@@ -33,9 +33,19 @@
   });
 
   const selectedLocation = $derived(locations.find(item => item.address === loc));
+  const conflict = $derived.by(() => {
+    const candidate = selectedShift;
+    if (!candidate) return false;
+    return locations.some(location => location.shifts.some(shift =>
+      shift !== candidate && shift.worker === worker && !shift.canceled &&
+      shift.month === candidate.month && shift.day === candidate.day &&
+      timeToMinutes(candidate.startTime, candidate.startMinute) < timeToMinutes(shift.endTime, shift.endMinute) &&
+      timeToMinutes(candidate.endTime, candidate.endMinute) > timeToMinutes(shift.startTime, shift.startMinute)
+    ));
+  });
 
   function claimShift() {
-    if (selectedShift !== null && !selectedShift.worker && !selectedShift.canceled) {
+    if (selectedShift !== null && !selectedShift.worker && !selectedShift.canceled && !conflict) {
       selectedShift.worker = worker;
       goto(`${resolve('/worker')}?${new URLSearchParams({ worker })}`);
     }
@@ -48,8 +58,14 @@
   bind:selectedShift>
   <h2>Claim Shift</h2>
 
+  {#if conflict && selectedShift && !selectedShift.worker && !selectedShift.canceled}
+    <p role="alert">
+      This shift overlaps with one of your scheduled shifts. Choose a different shift.
+    </p>
+  {/if}
+
   <button type="button" onclick={claimShift}
-    disabled={!selectedShift || Boolean(selectedShift.worker) || selectedShift.canceled}>
+    disabled={!selectedShift || Boolean(selectedShift.worker) || selectedShift.canceled || conflict}>
     Claim shift
   </button>
 </JobShared>
