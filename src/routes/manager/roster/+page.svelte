@@ -111,7 +111,7 @@
 
 <main>
   <h1 class="page-title">Roster <hr /></h1>
-  <button type="button" onclick={backManager}> &larr;Back to Manager Dashboard</button>
+  <button type="button" class="back-link" onclick={backManager}>&larr; Back to Manager Dashboard</button>
   <div class="main-layout">
     <section class="roster-panel">
       <div class="filters">
