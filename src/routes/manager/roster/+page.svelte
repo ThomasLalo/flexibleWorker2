@@ -229,7 +229,7 @@
         {/each}
 
         <div class="detail-actions">
-          <button type="button">Assign Shift</button>
+          <!-- <button type="button">Assign Shift</button> -->
           <button type="button" onclick={() => messageWorker(selectedWorker)}>Message</button>
         </div>
       {:else}
