@@ -94,7 +94,7 @@
           </fieldset>
 
           <fieldset>
-            <legend>Shift Filter</legend>
+            <legend>Status</legend>
             <select bind:value={shiftFilter}>
               <option value="" disabled>Choose a filter</option>
               <option value="all">All Shifts</option>
@@ -106,7 +106,7 @@
           </fieldset>
 
           <fieldset>
-            <legend>Role Filter</legend>
+            <legend>Role</legend>
             <select bind:value={roleFilter}>
               <option value="" disabled>Choose a filter</option>
               <option value="all">All Roles</option>
@@ -359,6 +359,7 @@
     align-items: center;
     justify-content: flex-end;
     flex-wrap: wrap;
+    white-space: nowrap;
     gap: 6px;
   }
 
